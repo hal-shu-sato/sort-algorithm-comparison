@@ -1,5 +1,4 @@
 import * as fs from "fs";
-import { parse } from "csv-parse/sync";
 import simpleSort from "./sort-algorithm/simple";
 import bubbleSort from "./sort-algorithm/bubble";
 import selectionSort from "./sort-algorithm/selection";
@@ -10,17 +9,13 @@ import heapSort from "./sort-algorithm/heap";
 import mergeSort from "./sort-algorithm/merge";
 import countSort from "./sort-algorithm/count";
 import binSort from "./sort-algorithm/bin";
+import { parseTemperatures } from "./temperatures";
 
 const rawTemperatures: number[] = [];
 
 for (let year = 2004; year <= 2023; year++) {
   const data = fs.readFileSync(`data/${year}.csv`, "utf-8");
-  const lines = data.split("\n");
-  const filteredData = lines.slice(5).join("\n");
-  const records = parse(filteredData) as string[][];
-  for (const record of records) {
-    rawTemperatures.push(Number(record[1]));
-  }
+  rawTemperatures.push(...parseTemperatures(data));
 }
 console.log(rawTemperatures.length);
 

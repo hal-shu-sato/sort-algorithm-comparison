@@ -19,3 +19,4 @@ jobs:
           HUSKY: 0
       - run: yarn lint
       - run: yarn build
+      - run: yarn test
